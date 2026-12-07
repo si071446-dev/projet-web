@@ -1,0 +1,670 @@
+/* ==========================================================================
+   layout.css — En-tête, navigation, pied de page et structures de page
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. En-tête collant avec effet verre
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--glass);
+  border-bottom: 1px solid transparent;
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+/* Le flou est porté par un pseudo-élément : appliqué directement sur
+   .site-header, backdrop-filter ferait de l'en-tête le bloc conteneur du
+   menu mobile en position fixed, qui ne couvrirait alors que 72 px de haut. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  pointer-events: none;
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--border);
+  box-shadow: 0 4px 24px rgba(43, 39, 69, 0.06);
+}
+
+[data-theme="dark"] .site-header.is-scrolled {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-height: var(--header-h);
+}
+
+/* Logo ------------------------------------------------------------------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: var(--radius-s);
+}
+
+.logo:hover {
+  color: var(--text);
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+  background-image: var(--grad-action);
+  border-radius: 11px;
+  box-shadow: 0 6px 16px rgba(201, 62, 120, 0.3);
+  transform: rotate(-4deg);
+  transition: transform var(--transition);
+}
+
+.logo:hover .logo-mark {
+  transform: rotate(3deg) scale(1.04);
+}
+
+.logo-text {
+  white-space: nowrap;
+}
+
+.logo-dot {
+  color: var(--secondary);
+}
+
+/* Bouton burger --------------------------------------------------------- */
+.burger {
+  display: inline-grid;
+  place-content: center;
+  gap: 4px;
+  width: 42px;
+  height: 42px;
+  margin-left: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  box-shadow: var(--shadow-xs);
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.burger:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.burger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.burger[aria-expanded="true"] {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.burger[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.burger[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.burger[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Bouton de thème ------------------------------------------------------- */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  color: var(--primary-ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  box-shadow: var(--shadow-xs);
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.theme-toggle:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.theme-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+/* Barre de progression de lecture -------------------------------------- */
+.scroll-progress {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background-image: var(--grad-main);
+  border-radius: 0 3px 3px 0;
+  transition: width 0.1s linear;
+}
+
+/* --------------------------------------------------------------------------
+   2. Navigation (mobile : tiroir plein écran / desktop : barre horizontale)
+   -------------------------------------------------------------------------- */
+.nav {
+  position: fixed;
+  top: var(--header-h);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 95;
+  padding: 1.5rem 1.25rem 3rem;
+  overflow-y: auto;
+  background:
+    radial-gradient(80% 40% at 100% 0%, color-mix(in srgb, var(--secondary) 12%, transparent), transparent 70%),
+    radial-gradient(70% 40% at 0% 100%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+    var(--bg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+}
+
+.nav.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: min(480px, 100%);
+  margin-inline: auto;
+}
+
+.nav li {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.nav.open li {
+  animation: nav-item-in 0.4s var(--transition) forwards;
+}
+
+.nav.open li:nth-child(1) { animation-delay: 0.03s; }
+.nav.open li:nth-child(2) { animation-delay: 0.06s; }
+.nav.open li:nth-child(3) { animation-delay: 0.09s; }
+.nav.open li:nth-child(4) { animation-delay: 0.12s; }
+.nav.open li:nth-child(5) { animation-delay: 0.15s; }
+.nav.open li:nth-child(6) { animation-delay: 0.18s; }
+.nav.open li:nth-child(7) { animation-delay: 0.21s; }
+.nav.open li:nth-child(8) { animation-delay: 0.24s; }
+.nav.open li:nth-child(9) { animation-delay: 0.27s; }
+.nav.open li:nth-child(10) { animation-delay: 0.3s; }
+
+@keyframes nav-item-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.7rem 1rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: var(--radius-s);
+  transition: background var(--transition), color var(--transition);
+}
+
+.nav a:hover {
+  color: var(--primary-ink);
+  background: var(--surface-2);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--primary-ink);
+  background: var(--surface-2);
+}
+
+.nav a.btn {
+  justify-content: center;
+  margin-top: 0.5rem;
+  color: #fff;
+}
+
+.nav a.btn:hover {
+  color: #fff;
+  background: var(--grad-action);
+}
+
+/* Verrouillage du défilement lorsque le menu est ouvert */
+body.nav-open {
+  overflow: hidden;
+}
+
+/* Repli sans JavaScript : la navigation reste accessible */
+html:not(.js) .nav {
+  position: static;
+  padding: 0.5rem 0 1rem;
+  background: none;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+html:not(.js) .nav ul {
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+html:not(.js) .nav li {
+  opacity: 1;
+  transform: none;
+}
+
+html:not(.js) .burger {
+  display: none;
+}
+
+html:not(.js) .header-inner {
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   3. Pied de page
+   -------------------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  margin-top: auto;
+  padding-block: clamp(2.5rem, 5vw, 4rem) 1.5rem;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 80% at 100% 100%, color-mix(in srgb, var(--secondary) 14%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--bg) 0%, var(--surface-2) 100%);
+  border-top: 1px solid var(--border);
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  left: 8%;
+  width: 180px;
+  height: 180px;
+  background: var(--primary);
+  border-radius: 50%;
+  opacity: 0.07;
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.footer-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.footer-brand .logo {
+  margin-bottom: 1rem;
+}
+
+.footer-brand p {
+  max-width: 34ch;
+  font-size: 0.94rem;
+  color: var(--text-soft);
+}
+
+.footer-title {
+  margin-bottom: 0.9rem;
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.footer-links,
+.footer-contact {
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.94rem;
+}
+
+.footer-links a,
+.footer-contact a {
+  color: var(--text-soft);
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover {
+  color: var(--primary-ink);
+  text-decoration: underline;
+}
+
+.footer-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--text-soft);
+}
+
+.footer-contact svg {
+  width: 17px;
+  height: 17px;
+  margin-top: 0.3rem;
+  flex-shrink: 0;
+  color: var(--primary-ink);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--text-faint);
+  border-top: 1px solid var(--border);
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+/* Réseaux sociaux (composant partagé) ----------------------------------- */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--text-soft);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition), color var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.socials a:hover {
+  color: #fff;
+  background-image: var(--grad-action);
+  border-color: transparent;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-s);
+}
+
+.socials svg {
+  width: 19px;
+  height: 19px;
+}
+
+.socials--footer {
+  margin-top: 1.25rem;
+}
+
+.socials--footer a {
+  background: var(--surface);
+}
+
+/* --------------------------------------------------------------------------
+   4. Bouton retour en haut
+   -------------------------------------------------------------------------- */
+.back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--primary-ink);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  box-shadow: var(--shadow-m);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition), background var(--transition);
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+}
+
+.back-to-top:hover {
+  color: #fff;
+  background-image: var(--grad-action);
+  border-color: transparent;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. En-tête de page intérieure
+   -------------------------------------------------------------------------- */
+.page-hero {
+  position: relative;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2rem);
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -160px;
+  right: -120px;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--primary) 22%, transparent), transparent 68%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.page-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: -180px;
+  left: -120px;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--secondary) 20%, transparent), transparent 68%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.page-hero h1 {
+  margin-bottom: 0.85rem;
+}
+
+.page-hero .lead {
+  max-width: 68ch;
+}
+
+.page-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. Points de rupture
+   -------------------------------------------------------------------------- */
+@media (min-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .back-to-top {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1.4fr 0.8fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+}
+
+/* Barre de navigation horizontale */
+@media (min-width: 1120px) {
+  .header-inner {
+    gap: 0.65rem;
+  }
+
+  .logo {
+    font-size: 1.12rem;
+  }
+
+  .theme-toggle {
+    order: 3;
+  }
+
+  .nav {
+    position: static;
+    order: 2;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .nav ul {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.05rem;
+    width: auto;
+    margin: 0;
+  }
+
+  .nav li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav.open li {
+    animation: none;
+  }
+
+  .nav a {
+    min-height: 0;
+    padding: 0.5rem 0.58rem;
+    font-size: 0.82rem;
+    font-weight: 650;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  .nav a.btn {
+    margin-top: 0;
+    margin-left: 0.4rem;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.82rem;
+  }
+
+  .burger {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .nav a {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.85rem;
+  }
+
+  .nav a.btn {
+    padding-inline: 1.05rem;
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+<defs>
+  <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#efe9ff"/>
+    <stop offset=".55" stop-color="#ffe9f2"/>
+    <stop offset="1" stop-color="#e6fbf5"/>
+  </linearGradient>
+  <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7c6cf0"/>
+    <stop offset="1" stop-color="#a78bfa"/>
+  </linearGradient>
+  <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a2b4f"/>
+    <stop offset="1" stop-color="#5b4278"/>
+  </linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".45" r=".55">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="640" height="640" fill="url(#pbg)"/>
+<circle cx="510" cy="130" r="96" fill="#ffffff" opacity=".45"/>
+<circle cx="104" cy="520" r="130" fill="#5ee0c0" opacity=".16"/>
+<circle cx="320" cy="310" r="284" fill="url(#glow)"/>
+<g fill="#ffffff" opacity=".85">
+  <path d="M492 214l5 14 14 5-14 5-5 14-5-14-14-5 14-5 5-14Z"/>
+  <path d="M132 176l3.5 10 10 3.5-10 3.5-3.5 10-3.5-10-10-3.5 10-3.5 3.5-10Z"/>
+  <path d="M520 432l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z" opacity=".7"/>
+</g>
+<!-- buste -->
+<path d="M104 640c10-104 82-158 216-158s206 54 216 158Z" fill="url(#shirt)"/>
+<path d="M286 476c0 26 68 26 68 0l-4-58h-60l-4 58Z" fill="#eeb49f"/>
+<!-- cou -->
+<path d="M292 408h56v92c0 26-56 26-56 0Z" fill="#f2bfa9"/>
+<!-- oreilles -->
+<circle cx="208" cy="336" r="24" fill="#f2bfa9"/>
+<circle cx="432" cy="336" r="24" fill="#f2bfa9"/>
+<!-- visage -->
+<ellipse cx="320" cy="322" rx="110" ry="126" fill="#f7c9b6"/>
+<!-- cheveux courts -->
+<path d="M206 314c-4-108 46-172 114-172s118 64 114 172c-8-42-26-70-52-86-22 16-60 22-98 16-28 12-52 36-78 70Z" fill="url(#hair)"/>
+<path d="M212 316c-3 16-2 32 3 46l14-4c-4-12-6-26-5-40Z" fill="url(#hair)"/>
+<path d="M428 316c3 16 2 32-3 46l-14-4c4-12 6-26 5-40Z" fill="url(#hair)"/>
+<!-- mèche sur le côté -->
+<path d="M258 262c26-26 62-38 98-34-18 14-46 28-78 40Z" fill="#6b4f8e" opacity=".55"/>
+<!-- sourcils -->
+<path d="M256 304q24-14 46-2" fill="none" stroke="#5b4278" stroke-width="7" stroke-linecap="round"/>
+<path d="M338 302q22-12 46 2" fill="none" stroke="#5b4278" stroke-width="7" stroke-linecap="round"/>
+<!-- yeux -->
+<ellipse cx="279" cy="338" rx="8" ry="11" fill="#3a2b4f"/>
+<ellipse cx="361" cy="338" rx="8" ry="11" fill="#3a2b4f"/>
+<circle cx="282" cy="334" r="3" fill="#ffffff"/>
+<circle cx="364" cy="334" r="3" fill="#ffffff"/>
+<!-- nez -->
+<path d="M320 346c-4 10-5 16 2 18" fill="none" stroke="#d99880" stroke-width="5" stroke-linecap="round"/>
+<!-- joues -->
+<ellipse cx="258" cy="380" rx="20" ry="10" fill="#ff9fb8" opacity=".22"/>
+<ellipse cx="382" cy="380" rx="20" ry="10" fill="#ff9fb8" opacity=".22"/>
+<!-- sourire -->
+<path d="M294 392q26 24 52 0" fill="none" stroke="#b9526e" stroke-width="6" stroke-linecap="round"/>
+<!-- col -->
+<path d="M282 500l38 44 38-44" fill="#ffffff" opacity=".92"/>
+<circle cx="320" cy="560" r="10" fill="#5ee0c0"/>
+</svg>

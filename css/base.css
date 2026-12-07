@@ -1,0 +1,505 @@
+/* ==========================================================================
+   base.css — Réinitialisation, variables de design et typographie
+   Projet : site personnel de Saadaoui Ilyes (HTML/CSS/JS natifs)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Variables de design (thème clair par défaut)
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Couleurs de surface */
+  --bg: #faf8ff;
+  --bg-2: #f5f1ff;
+  --surface: #ffffff;
+  --surface-2: #f1edff;
+  --surface-3: #e7e1fb;
+  --glass: rgba(250, 248, 255, 0.78);
+  --panel: #2f2850;
+
+  /* Textes */
+  --text: #2b2745;
+  --text-soft: #5f5a7a;
+  --text-faint: #686280;
+  --text-on-dark: #ffffff;
+  --text-on-dark-soft: #d9d3f5;
+
+  /* Couleurs de marque */
+  --primary: #7c6cf0;
+  --primary-strong: #5a49d6;
+  --primary-ink: #5746cf;
+  --link: #5746cf;
+  --secondary: #ff8fb1;
+  --accent: #5ee0c0;
+  --accent-ink: #0c6a50;
+  --focus: #0b8f78;
+
+  /* États */
+  --success: #0e6b52;
+  --success-soft: #dcf7ed;
+  --danger: #b32850;
+  --danger-soft: #ffe6ed;
+  --warning: #75500b;
+  --warning-soft: #fff3d6;
+
+  /* Pastels (badges, icônes) */
+  --pastel-lilac: #eee9ff;
+  --pastel-lilac-ink: #4736b8;
+  --pastel-pink: #ffe6ee;
+  --pastel-pink-ink: #a32254;
+  --pastel-mint: #dcf7ed;
+  --pastel-mint-ink: #0c6a50;
+  --pastel-butter: #fff3d6;
+  --pastel-butter-ink: #75500b;
+  --pastel-sky: #e3f1ff;
+  --pastel-sky-ink: #16578f;
+
+  /* Bordures */
+  --border: #e6e0fa;
+  --border-strong: #d5ccf2;
+
+  /* Dégradés */
+  --grad-main: linear-gradient(135deg, #7c6cf0 0%, #ff8fb1 100%);
+  --grad-action: linear-gradient(135deg, #5b48d8 0%, #c93e78 100%);
+  --grad-soft: linear-gradient(135deg, #f1edff 0%, #ffeaf2 100%);
+  --grad-mint: linear-gradient(135deg, #dcf7ed 0%, #e3f1ff 100%);
+
+  /* Arrondis */
+  --radius-xs: 10px;
+  --radius-s: 14px;
+  --radius-m: 20px;
+  --radius-l: 28px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+
+  /* Ombres */
+  --shadow-xs: 0 1px 2px rgba(43, 39, 69, 0.06);
+  --shadow-s: 0 6px 20px rgba(90, 73, 214, 0.1);
+  --shadow-m: 0 18px 45px rgba(90, 73, 214, 0.16);
+  --shadow-l: 0 30px 70px rgba(90, 73, 214, 0.22);
+
+  /* Typographie */
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-title: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", "Courier New", monospace;
+
+  /* Rythme et mise en page */
+  --container: 1120px;
+  --container-wide: 1220px;
+  --header-h: 74px;
+  --space: clamp(1rem, 2.5vw, 1.5rem);
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+
+  /* Mouvement */
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Thème sombre : activé par data-theme="dark" sur <html> */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #121026;
+  --bg-2: #181533;
+  --surface: #1d1a36;
+  --surface-2: #272247;
+  --surface-3: #332c5c;
+  --glass: rgba(18, 16, 38, 0.76);
+  --panel: #241f45;
+
+  --text: #f2efff;
+  --text-soft: #c3bde2;
+  --text-faint: #a49dc9;
+  --text-on-dark: #ffffff;
+  --text-on-dark-soft: #d9d3f5;
+
+  --primary: #a99cff;
+  --primary-strong: #c3baff;
+  --primary-ink: #c3baff;
+  --link: #c3baff;
+  --secondary: #ffa6c3;
+  --accent: #5ee0c0;
+  --accent-ink: #8df0d1;
+  --focus: #5ee0c0;
+
+  --success: #8df0d1;
+  --success-soft: #143b32;
+  --danger: #ffa6b9;
+  --danger-soft: #3d2233;
+  --warning: #ffd88a;
+  --warning-soft: #3a2f17;
+
+  --pastel-lilac: #2c2557;
+  --pastel-lilac-ink: #cfc6ff;
+  --pastel-pink: #3d2233;
+  --pastel-pink-ink: #ffb6cb;
+  --pastel-mint: #143b32;
+  --pastel-mint-ink: #8df0d1;
+  --pastel-butter: #3a2f17;
+  --pastel-butter-ink: #ffd88a;
+  --pastel-sky: #162f47;
+  --pastel-sky-ink: #9ed3ff;
+
+  --border: #332d5b;
+  --border-strong: #463e78;
+
+  --grad-soft: linear-gradient(135deg, #272247 0%, #3a2646 100%);
+  --grad-mint: linear-gradient(135deg, #143b32 0%, #162f47 100%);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-s: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-m: 0 18px 45px rgba(0, 0, 0, 0.45);
+  --shadow-l: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   2. Réinitialisation moderne
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--bg);
+  transition: background-color var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/* --------------------------------------------------------------------------
+   3. Typographie
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-title);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.15rem, 5vw + 1rem, 3.6rem);
+}
+
+h2 {
+  font-size: clamp(1.55rem, 1rem + 2.2vw, 2.25rem);
+}
+
+h3 {
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.35rem);
+}
+
+h4 {
+  font-size: 1.05rem;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+p + p {
+  margin-top: 1rem;
+}
+
+strong {
+  font-weight: 700;
+}
+
+small {
+  font-size: 0.85rem;
+}
+
+code,
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+}
+
+/* Liens : soulignés pour ne pas reposer uniquement sur la couleur */
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+a:hover {
+  color: var(--primary-strong);
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--secondary);
+  color: #2b2745;
+}
+
+/* --------------------------------------------------------------------------
+   4. Gabarit et utilitaires
+   -------------------------------------------------------------------------- */
+.container {
+  width: min(var(--container), 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.container--wide {
+  width: min(var(--container-wide), 100% - 2rem);
+}
+
+.container--narrow {
+  width: min(760px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(2.75rem, 6vw, 4.75rem);
+}
+
+.section--tight {
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.section--soft {
+  background: linear-gradient(180deg, transparent, var(--bg-2) 18%, var(--bg-2) 82%, transparent);
+}
+
+.section--flush {
+  padding-top: 0;
+}
+
+.section-head {
+  max-width: 64ch;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-head h2 {
+  margin-bottom: 0.75rem;
+}
+
+.section-head p {
+  color: var(--text-soft);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.38rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--primary-ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-xs);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--grad-main);
+}
+
+.lead {
+  font-size: clamp(1rem, 0.55vw + 0.9rem, 1.18rem);
+  color: var(--text-soft);
+  max-width: 62ch;
+}
+
+.grad-text {
+  background: var(--grad-action);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-soft {
+  color: var(--text-soft);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 999;
+  padding: 0.7rem 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-m);
+  transition: top var(--transition);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Préférences système et impression
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-soft: #48435f;
+    --text-faint: #5a5575;
+    --border: #cfc8e8;
+    --border-strong: #b5aada;
+  }
+
+  [data-theme="dark"] {
+    --text-soft: #e2ddff;
+    --text-faint: #cbc4ec;
+    --border: #554c8c;
+    --border-strong: #6d62aa;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .back-to-top,
+  .skip-link,
+  .btn {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  .card,
+  .quote {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
